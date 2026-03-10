@@ -1,0 +1,13 @@
+{
+  "ejemplo07App": {
+    "CargoEmpleado": {
+      "null": "",
+      "ADMINISTRADOR": "ADMINISTRADOR",
+      "CAJERO": "CAJERO",
+      "MOZO": "MOZO",
+      "COCINERO": "COCINERO",
+      "REPARTIDOR": "REPARTIDOR",
+      "LIMPIEZA": "LIMPIEZA"
+    }
+  }
+}

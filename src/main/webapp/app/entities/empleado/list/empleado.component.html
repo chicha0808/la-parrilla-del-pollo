@@ -1,0 +1,176 @@
+<div>
+  <h2 id="page-heading" data-cy="EmpleadoHeading">
+    <span jhiTranslate="ejemplo07App.empleado.home.title">Empleados</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="ejemplo07App.empleado.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-empleado"
+        [routerLink]="['/empleado/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="ejemplo07App.empleado.home.createLabel">Create a new Empleado</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (empleados().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="ejemplo07App.empleado.home.notFound">No Empleados found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombres">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.nombres">Nombres</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="apellidos">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.apellidos">Apellidos</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dni">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.dni">Dni</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="telefono">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.telefono">Telefono</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cargo">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.cargo">Cargo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.activo">Activo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaIngreso">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.fechaIngreso">Fecha Ingreso</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.creadoPor">Creado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.fechaCreacion">Fecha Creacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualizadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.actualizadoPor">Actualizado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.empleado.fechaActualizacion">Fecha Actualizacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (empleado of empleados(); track trackId(empleado)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/empleado', empleado.id, 'view']">{{ empleado.id }}</a>
+              </td>
+              <td>{{ empleado.nombres }}</td>
+              <td>{{ empleado.apellidos }}</td>
+              <td>{{ empleado.dni }}</td>
+              <td>{{ empleado.telefono }}</td>
+              <td [jhiTranslate]="'ejemplo07App.CargoEmpleado.' + (empleado.cargo ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    ADMINISTRADOR: 'ADMINISTRADOR',
+                    CAJERO: 'CAJERO',
+                    MOZO: 'MOZO',
+                    COCINERO: 'COCINERO',
+                    REPARTIDOR: 'REPARTIDOR',
+                    LIMPIEZA: 'LIMPIEZA',
+                  }[empleado.cargo ?? 'null']
+                }}
+              </td>
+              <td>{{ empleado.activo }}</td>
+              <td>{{ empleado.fechaIngreso | formatMediumDate }}</td>
+              <td>{{ empleado.creadoPor }}</td>
+              <td>{{ empleado.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ empleado.actualizadoPor }}</td>
+              <td>{{ empleado.fechaActualizacion | formatMediumDatetime }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/empleado', empleado.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/empleado', empleado.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(empleado)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

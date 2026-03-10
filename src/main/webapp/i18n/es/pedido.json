@@ -1,0 +1,46 @@
+{
+  "ejemplo07App": {
+    "pedido": {
+      "home": {
+        "title": "Pedidos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Pedido",
+        "createOrEditLabel": "Crear o editar Pedido",
+        "notFound": "Ningún Pedidos encontrado"
+      },
+      "created": "Un nuevo Pedido ha sido creado con el identificador {{ param }}",
+      "updated": "Un Pedido ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Pedido ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Pedido {{ id }}?"
+      },
+      "detail": {
+        "title": "Pedido"
+      },
+      "id": "ID",
+      "numeroPedido": "Numero Pedido",
+      "fechaHora": "Fecha Hora",
+      "tipoPedido": "Tipo Pedido",
+      "estadoPedido": "Estado Pedido",
+      "subtotal": "Subtotal",
+      "descuento": "Descuento",
+      "total": "Total",
+      "observaciones": "Observaciones",
+      "numeroPax": "Numero Pax",
+      "horaEntrega": "Hora Entrega",
+      "creadoPor": "Creado Por",
+      "fechaCreacion": "Fecha Creacion",
+      "actualizadoPor": "Actualizado Por",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "direccionDelivery": "Direccion Delivery",
+      "detalles": "Detalles",
+      "pagos": "Pagos",
+      "cajero": "Cajero",
+      "mesa": "Mesa",
+      "cliente": "Cliente",
+      "turnoCaja": "Turno Caja",
+      "promociones": "Promociones",
+      "comprobante": "Comprobante"
+    }
+  }
+}

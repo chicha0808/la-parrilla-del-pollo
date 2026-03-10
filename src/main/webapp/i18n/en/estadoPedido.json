@@ -1,0 +1,12 @@
+{
+  "ejemplo07App": {
+    "EstadoPedido": {
+      "null": "",
+      "PENDIENTE": "PENDIENTE",
+      "EN_PREPARACION": "EN_PREPARACION",
+      "LISTO_PARA_ENTREGAR": "LISTO_PARA_ENTREGAR",
+      "ENTREGADO": "ENTREGADO",
+      "CANCELADO": "CANCELADO"
+    }
+  }
+}

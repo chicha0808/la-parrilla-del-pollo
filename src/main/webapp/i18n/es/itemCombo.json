@@ -1,0 +1,27 @@
+{
+  "ejemplo07App": {
+    "itemCombo": {
+      "home": {
+        "title": "Item Combos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Item Combo",
+        "createOrEditLabel": "Crear o editar Item Combo",
+        "notFound": "Ningún Item Combos encontrado"
+      },
+      "created": "Un nuevo Item Combo ha sido creado con el identificador {{ param }}",
+      "updated": "Un Item Combo ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Item Combo ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Item Combo {{ id }}?"
+      },
+      "detail": {
+        "title": "Item Combo"
+      },
+      "id": "ID",
+      "cantidad": "Cantidad",
+      "descripcionOpcional": "Descripcion Opcional",
+      "productoHijo": "Producto Hijo",
+      "productoPadre": "Producto Padre"
+    }
+  }
+}

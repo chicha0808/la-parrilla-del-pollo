@@ -1,0 +1,34 @@
+{
+  "ejemplo07App": {
+    "movimientoCaja": {
+      "home": {
+        "title": "Movimiento Cajas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Movimiento Caja",
+        "createOrEditLabel": "Crear o editar Movimiento Caja",
+        "notFound": "Ningún Movimiento Cajas encontrado"
+      },
+      "created": "Un nuevo Movimiento Caja ha sido creado con el identificador {{ param }}",
+      "updated": "Un Movimiento Caja ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Movimiento Caja ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Movimiento Caja {{ id }}?"
+      },
+      "detail": {
+        "title": "Movimiento Caja"
+      },
+      "id": "ID",
+      "tipo": "Tipo",
+      "monto": "Monto",
+      "descripcion": "Descripcion",
+      "fechaHora": "Fecha Hora",
+      "comprobante": "Comprobante",
+      "creadoPor": "Creado Por",
+      "fechaCreacion": "Fecha Creacion",
+      "actualizadoPor": "Actualizado Por",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "cajero": "Cajero",
+      "turnoCaja": "Turno Caja"
+    }
+  }
+}

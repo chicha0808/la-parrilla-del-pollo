@@ -1,0 +1,9 @@
+{
+  "ejemplo07App": {
+    "EstadoTurno": {
+      "null": "",
+      "ABIERTO": "ABIERTO",
+      "CERRADO": "CERRADO"
+    }
+  }
+}

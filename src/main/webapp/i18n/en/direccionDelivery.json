@@ -1,0 +1,29 @@
+{
+  "ejemplo07App": {
+    "direccionDelivery": {
+      "home": {
+        "title": "Direccion Deliveries",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Direccion Delivery",
+        "createOrEditLabel": "Create or edit a Direccion Delivery",
+        "notFound": "No Direccion Deliveries found"
+      },
+      "created": "A new Direccion Delivery is created with identifier {{ param }}",
+      "updated": "A Direccion Delivery is updated with identifier {{ param }}",
+      "deleted": "A Direccion Delivery is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Direccion Delivery {{ id }}?"
+      },
+      "detail": {
+        "title": "Direccion Delivery"
+      },
+      "id": "ID",
+      "direccion": "Direccion",
+      "referencia": "Referencia",
+      "distrito": "Distrito",
+      "telefono": "Telefono",
+      "nombreReceptor": "Nombre Receptor",
+      "pedido": "Pedido"
+    }
+  }
+}

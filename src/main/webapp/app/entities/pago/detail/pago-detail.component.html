@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (pago(); as pagoRef) {
+      <div>
+        <h2 data-cy="pagoDetailsHeading"><span jhiTranslate="ejemplo07App.pago.detail.title">Pago</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ pagoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.monto">Monto</span></dt>
+          <dd>
+            <span>{{ pagoRef.monto }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.igv">Igv</span></dt>
+          <dd>
+            <span>{{ pagoRef.igv }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.metodoPago">Metodo Pago</span></dt>
+          <dd>
+            <span [jhiTranslate]="'ejemplo07App.MetodoPago.' + (pagoRef.metodoPago ?? 'null')">{{
+              {
+                null: '',
+                EFECTIVO: 'EFECTIVO',
+                TARJETA_CREDITO: 'TARJETA_CREDITO',
+                TARJETA_DEBITO: 'TARJETA_DEBITO',
+                YAPE: 'YAPE',
+                PLIN: 'PLIN',
+                TRANSFERENCIA: 'TRANSFERENCIA',
+              }[pagoRef.metodoPago ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.referencia">Referencia</span></dt>
+          <dd>
+            <span>{{ pagoRef.referencia }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.fechaHora">Fecha Hora</span></dt>
+          <dd>
+            <span>{{ pagoRef.fechaHora | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.vuelto">Vuelto</span></dt>
+          <dd>
+            <span>{{ pagoRef.vuelto }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.creadoPor">Creado Por</span></dt>
+          <dd>
+            <span>{{ pagoRef.creadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ pagoRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.actualizadoPor">Actualizado Por</span></dt>
+          <dd>
+            <span>{{ pagoRef.actualizadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ pagoRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pago.pedido">Pedido</span></dt>
+          <dd>
+            @if (pago()!.pedido) {
+              <div>
+                <a [routerLink]="['/pedido', pago()!.pedido?.id, 'view']">{{ pagoRef.pedido?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/pago', pagoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

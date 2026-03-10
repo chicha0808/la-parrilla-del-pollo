@@ -1,0 +1,84 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (empleado(); as empleadoRef) {
+      <div>
+        <h2 data-cy="empleadoDetailsHeading"><span jhiTranslate="ejemplo07App.empleado.detail.title">Empleado</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ empleadoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.nombres">Nombres</span></dt>
+          <dd>
+            <span>{{ empleadoRef.nombres }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.apellidos">Apellidos</span></dt>
+          <dd>
+            <span>{{ empleadoRef.apellidos }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.dni">Dni</span></dt>
+          <dd>
+            <span>{{ empleadoRef.dni }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.telefono">Telefono</span></dt>
+          <dd>
+            <span>{{ empleadoRef.telefono }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.cargo">Cargo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'ejemplo07App.CargoEmpleado.' + (empleadoRef.cargo ?? 'null')">{{
+              {
+                null: '',
+                ADMINISTRADOR: 'ADMINISTRADOR',
+                CAJERO: 'CAJERO',
+                MOZO: 'MOZO',
+                COCINERO: 'COCINERO',
+                REPARTIDOR: 'REPARTIDOR',
+                LIMPIEZA: 'LIMPIEZA',
+              }[empleadoRef.cargo ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.activo">Activo</span></dt>
+          <dd>
+            <span>{{ empleadoRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.fechaIngreso">Fecha Ingreso</span></dt>
+          <dd>
+            <span>{{ empleadoRef.fechaIngreso | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.creadoPor">Creado Por</span></dt>
+          <dd>
+            <span>{{ empleadoRef.creadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ empleadoRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.actualizadoPor">Actualizado Por</span></dt>
+          <dd>
+            <span>{{ empleadoRef.actualizadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.empleado.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ empleadoRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/empleado', empleadoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

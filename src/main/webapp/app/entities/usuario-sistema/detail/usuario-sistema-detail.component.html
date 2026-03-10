@@ -1,0 +1,70 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (usuarioSistema(); as usuarioSistemaRef) {
+      <div>
+        <h2 data-cy="usuarioSistemaDetailsHeading"><span jhiTranslate="ejemplo07App.usuarioSistema.detail.title">Usuario Sistema</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ usuarioSistemaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.usuarioSistema.nombreUsuario">Nombre Usuario</span></dt>
+          <dd>
+            <span>{{ usuarioSistemaRef.nombreUsuario }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.usuarioSistema.contrasena">Contrasena</span></dt>
+          <dd>
+            <span>{{ usuarioSistemaRef.contrasena }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.usuarioSistema.activo">Activo</span></dt>
+          <dd>
+            <span>{{ usuarioSistemaRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.usuarioSistema.ultimoAcceso">Ultimo Acceso</span></dt>
+          <dd>
+            <span>{{ usuarioSistemaRef.ultimoAcceso | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.usuarioSistema.creadoPor">Creado Por</span></dt>
+          <dd>
+            <span>{{ usuarioSistemaRef.creadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.usuarioSistema.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ usuarioSistemaRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.usuarioSistema.actualizadoPor">Actualizado Por</span></dt>
+          <dd>
+            <span>{{ usuarioSistemaRef.actualizadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.usuarioSistema.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ usuarioSistemaRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.usuarioSistema.empleado">Empleado</span></dt>
+          <dd>
+            @if (usuarioSistema()!.empleado) {
+              <div>
+                <a [routerLink]="['/empleado', usuarioSistema()!.empleado?.id, 'view']">{{ usuarioSistemaRef.empleado?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/usuario-sistema', usuarioSistemaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,146 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (pedido(); as pedidoRef) {
+      <div>
+        <h2 data-cy="pedidoDetailsHeading"><span jhiTranslate="ejemplo07App.pedido.detail.title">Pedido</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ pedidoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.numeroPedido">Numero Pedido</span></dt>
+          <dd>
+            <span>{{ pedidoRef.numeroPedido }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.fechaHora">Fecha Hora</span></dt>
+          <dd>
+            <span>{{ pedidoRef.fechaHora | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.tipoPedido">Tipo Pedido</span></dt>
+          <dd>
+            <span [jhiTranslate]="'ejemplo07App.TipoPedido.' + (pedidoRef.tipoPedido ?? 'null')">{{
+              { null: '', EN_LOCAL: 'EN_LOCAL', PARA_LLEVAR: 'PARA_LLEVAR', DELIVERY: 'DELIVERY' }[pedidoRef.tipoPedido ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.estadoPedido">Estado Pedido</span></dt>
+          <dd>
+            <span [jhiTranslate]="'ejemplo07App.EstadoPedido.' + (pedidoRef.estadoPedido ?? 'null')">{{
+              {
+                null: '',
+                PENDIENTE: 'PENDIENTE',
+                EN_PREPARACION: 'EN_PREPARACION',
+                LISTO_PARA_ENTREGAR: 'LISTO_PARA_ENTREGAR',
+                ENTREGADO: 'ENTREGADO',
+                CANCELADO: 'CANCELADO',
+              }[pedidoRef.estadoPedido ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.subtotal">Subtotal</span></dt>
+          <dd>
+            <span>{{ pedidoRef.subtotal }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.descuento">Descuento</span></dt>
+          <dd>
+            <span>{{ pedidoRef.descuento }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.total">Total</span></dt>
+          <dd>
+            <span>{{ pedidoRef.total }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.observaciones">Observaciones</span></dt>
+          <dd>
+            <span>{{ pedidoRef.observaciones }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.numeroPax">Numero Pax</span></dt>
+          <dd>
+            <span>{{ pedidoRef.numeroPax }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.horaEntrega">Hora Entrega</span></dt>
+          <dd>
+            <span>{{ pedidoRef.horaEntrega | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.creadoPor">Creado Por</span></dt>
+          <dd>
+            <span>{{ pedidoRef.creadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ pedidoRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.actualizadoPor">Actualizado Por</span></dt>
+          <dd>
+            <span>{{ pedidoRef.actualizadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ pedidoRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.direccionDelivery">Direccion Delivery</span></dt>
+          <dd>
+            @if (pedido()!.direccionDelivery) {
+              <div>
+                <a [routerLink]="['/direccion-delivery', pedido()!.direccionDelivery?.id, 'view']">{{ pedidoRef.direccionDelivery?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.cajero">Cajero</span></dt>
+          <dd>
+            @if (pedido()!.cajero) {
+              <div>
+                <a [routerLink]="['/usuario-sistema', pedido()!.cajero?.id, 'view']">{{ pedidoRef.cajero?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.mesa">Mesa</span></dt>
+          <dd>
+            @if (pedido()!.mesa) {
+              <div>
+                <a [routerLink]="['/mesa', pedido()!.mesa?.id, 'view']">{{ pedidoRef.mesa?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.cliente">Cliente</span></dt>
+          <dd>
+            @if (pedido()!.cliente) {
+              <div>
+                <a [routerLink]="['/cliente', pedido()!.cliente?.id, 'view']">{{ pedidoRef.cliente?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.turnoCaja">Turno Caja</span></dt>
+          <dd>
+            @if (pedido()!.turnoCaja) {
+              <div>
+                <a [routerLink]="['/turno-caja', pedido()!.turnoCaja?.id, 'view']">{{ pedidoRef.turnoCaja?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.pedido.promociones">Promociones</span></dt>
+          <dd>
+            @for (promociones of pedidoRef.promociones; track $index; let last = $last) {
+              <span>
+                <a [routerLink]="['/promocion', promociones.id, 'view']">{{ promociones?.id }}</a
+                >{{ last ? '' : ', ' }}
+              </span>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/pedido', pedidoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

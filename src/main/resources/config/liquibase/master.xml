@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <property name="now" value="now()" dbms="h2"/>
+    <property name="floatType" value="float4" dbms="h2"/>
+    <property name="uuidType" value="uuid" dbms="h2"/>
+    <property name="datetimeType" value="datetime(6)" dbms="h2"/>
+    <property name="timeType" value="time(6)" dbms="h2"/>
+    <property name="clobType" value="longvarchar" dbms="h2"/>
+    <property name="blobType" value="blob" dbms="h2"/>
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="clob" dbms="postgresql"/>
+    <property name="blobType" value="blob" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+    <property name="timeType" value="time(6)" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072802_added_entity_Empleado.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072803_added_entity_UsuarioSistema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072804_added_entity_Cliente.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072805_added_entity_Categoria.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072806_added_entity_Producto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072807_added_entity_ItemCombo.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072808_added_entity_VarianteProducto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072809_added_entity_Insumo.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072810_added_entity_Ambiente.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072811_added_entity_Mesa.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072812_added_entity_Promocion.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072813_added_entity_Pedido.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072814_added_entity_DetallePedido.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072815_added_entity_DireccionDelivery.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072816_added_entity_TurnoCaja.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072817_added_entity_MovimientoCaja.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072818_added_entity_Pago.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072819_added_entity_Comprobante.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20260310072803_added_entity_constraints_UsuarioSistema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072806_added_entity_constraints_Producto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072807_added_entity_constraints_ItemCombo.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072808_added_entity_constraints_VarianteProducto.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072811_added_entity_constraints_Mesa.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072813_added_entity_constraints_Pedido.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072814_added_entity_constraints_DetallePedido.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072816_added_entity_constraints_TurnoCaja.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072817_added_entity_constraints_MovimientoCaja.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072818_added_entity_constraints_Pago.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20260310072819_added_entity_constraints_Comprobante.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+</databaseChangeLog>

@@ -1,0 +1,202 @@
+<div>
+  <h2 id="page-heading" data-cy="TurnoCajaHeading">
+    <span jhiTranslate="ejemplo07App.turnoCaja.home.title">Turno Cajas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="ejemplo07App.turnoCaja.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-turno-caja"
+        [routerLink]="['/turno-caja/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="ejemplo07App.turnoCaja.home.createLabel">Create a new Turno Caja</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (turnoCajas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="ejemplo07App.turnoCaja.home.notFound">No Turno Cajas found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaApertura">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.fechaApertura">Fecha Apertura</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montoApertura">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.montoApertura">Monto Apertura</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCierre">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.fechaCierre">Fecha Cierre</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montoEfectivoReal">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.montoEfectivoReal">Monto Efectivo Real</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montoEsperado">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.montoEsperado">Monto Esperado</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="diferencia">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.diferencia">Diferencia</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="observaciones">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.observaciones">Observaciones</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="estado">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.estado">Estado</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.creadoPor">Creado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.fechaCreacion">Fecha Creacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualizadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.actualizadoPor">Actualizado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.fechaActualizacion">Fecha Actualizacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cajero.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.turnoCaja.cajero">Cajero</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (turnoCaja of turnoCajas(); track trackId(turnoCaja)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/turno-caja', turnoCaja.id, 'view']">{{ turnoCaja.id }}</a>
+              </td>
+              <td>{{ turnoCaja.fechaApertura | formatMediumDatetime }}</td>
+              <td>{{ turnoCaja.montoApertura }}</td>
+              <td>{{ turnoCaja.fechaCierre | formatMediumDatetime }}</td>
+              <td>{{ turnoCaja.montoEfectivoReal }}</td>
+              <td>{{ turnoCaja.montoEsperado }}</td>
+              <td>{{ turnoCaja.diferencia }}</td>
+              <td>{{ turnoCaja.observaciones }}</td>
+              <td [jhiTranslate]="'ejemplo07App.EstadoTurno.' + (turnoCaja.estado ?? 'null')">
+                {{ { null: '', ABIERTO: 'ABIERTO', CERRADO: 'CERRADO' }[turnoCaja.estado ?? 'null'] }}
+              </td>
+              <td>{{ turnoCaja.creadoPor }}</td>
+              <td>{{ turnoCaja.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ turnoCaja.actualizadoPor }}</td>
+              <td>{{ turnoCaja.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>
+                @if (turnoCaja.cajero) {
+                  <div>
+                    <a [routerLink]="['/usuario-sistema', turnoCaja.cajero.id, 'view']">{{ turnoCaja.cajero.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <button
+                    type="submit"
+                    [routerLink]="['/movimiento-caja']"
+                    [queryParams]="{ 'filter[turnoCajaId.in]': turnoCaja.id }"
+                    class="btn btn-info btn-sm"
+                    data-cy="filterOtherEntityButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span
+                      class="d-none d-md-inline"
+                      jhiTranslate="entity.action.show"
+                      [translateValues]="{ otherEntity: ('ejemplo07App.turnoCaja.movimientos' | translate) }"
+                      >Show Movimientos</span
+                    >
+                  </button>
+                  <a [routerLink]="['/turno-caja', turnoCaja.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/turno-caja', turnoCaja.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(turnoCaja)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

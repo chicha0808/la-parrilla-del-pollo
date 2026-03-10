@@ -1,0 +1,38 @@
+{
+  "ejemplo07App": {
+    "promocion": {
+      "home": {
+        "title": "Promocions",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Promocion",
+        "createOrEditLabel": "Create or edit a Promocion",
+        "notFound": "No Promocions found"
+      },
+      "created": "A new Promocion is created with identifier {{ param }}",
+      "updated": "A Promocion is updated with identifier {{ param }}",
+      "deleted": "A Promocion is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Promocion {{ id }}?"
+      },
+      "detail": {
+        "title": "Promocion"
+      },
+      "id": "ID",
+      "codigo": "Codigo",
+      "nombre": "Nombre",
+      "descripcion": "Descripcion",
+      "tipoDescuento": "Tipo Descuento",
+      "valorDescuento": "Valor Descuento",
+      "montoMinimo": "Monto Minimo",
+      "fechaInicio": "Fecha Inicio",
+      "fechaFin": "Fecha Fin",
+      "soloParaLlevar": "Solo Para Llevar",
+      "activo": "Activo",
+      "creadoPor": "Creado Por",
+      "fechaCreacion": "Fecha Creacion",
+      "actualizadoPor": "Actualizado Por",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "pedidos": "Pedidos"
+    }
+  }
+}

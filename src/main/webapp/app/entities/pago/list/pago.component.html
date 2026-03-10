@@ -1,0 +1,181 @@
+<div>
+  <h2 id="page-heading" data-cy="PagoHeading">
+    <span jhiTranslate="ejemplo07App.pago.home.title">Pagos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="ejemplo07App.pago.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-pago"
+        [routerLink]="['/pago/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="ejemplo07App.pago.home.createLabel">Create a new Pago</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (pagos().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="ejemplo07App.pago.home.notFound">No Pagos found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="monto">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.monto">Monto</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="igv">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.igv">Igv</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="metodoPago">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.metodoPago">Metodo Pago</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="referencia">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.referencia">Referencia</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaHora">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.fechaHora">Fecha Hora</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="vuelto">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.vuelto">Vuelto</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.creadoPor">Creado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.fechaCreacion">Fecha Creacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualizadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.actualizadoPor">Actualizado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.fechaActualizacion">Fecha Actualizacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pedido.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.pago.pedido">Pedido</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
+          @for (pago of pagos(); track trackId(pago)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/pago', pago.id, 'view']">{{ pago.id }}</a>
+              </td>
+              <td>{{ pago.monto }}</td>
+              <td>{{ pago.igv }}</td>
+              <td [jhiTranslate]="'ejemplo07App.MetodoPago.' + (pago.metodoPago ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    EFECTIVO: 'EFECTIVO',
+                    TARJETA_CREDITO: 'TARJETA_CREDITO',
+                    TARJETA_DEBITO: 'TARJETA_DEBITO',
+                    YAPE: 'YAPE',
+                    PLIN: 'PLIN',
+                    TRANSFERENCIA: 'TRANSFERENCIA',
+                  }[pago.metodoPago ?? 'null']
+                }}
+              </td>
+              <td>{{ pago.referencia }}</td>
+              <td>{{ pago.fechaHora | formatMediumDatetime }}</td>
+              <td>{{ pago.vuelto }}</td>
+              <td>{{ pago.creadoPor }}</td>
+              <td>{{ pago.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ pago.actualizadoPor }}</td>
+              <td>{{ pago.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>
+                @if (pago.pedido) {
+                  <div>
+                    <a [routerLink]="['/pedido', pago.pedido.id, 'view']">{{ pago.pedido.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/pago', pago.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/pago', pago.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(pago)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

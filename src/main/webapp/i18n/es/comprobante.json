@@ -1,0 +1,40 @@
+{
+  "ejemplo07App": {
+    "comprobante": {
+      "home": {
+        "title": "Comprobantes",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Comprobante",
+        "createOrEditLabel": "Crear o editar Comprobante",
+        "notFound": "Ningún Comprobantes encontrado"
+      },
+      "created": "Un nuevo Comprobante ha sido creado con el identificador {{ param }}",
+      "updated": "Un Comprobante ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Comprobante ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Comprobante {{ id }}?"
+      },
+      "detail": {
+        "title": "Comprobante"
+      },
+      "id": "ID",
+      "serie": "Serie",
+      "correlativo": "Correlativo",
+      "tipo": "Tipo",
+      "rucEmisor": "Ruc Emisor",
+      "razonSocialEmisor": "Razon Social Emisor",
+      "subtotal": "Subtotal",
+      "igv": "Igv",
+      "total": "Total",
+      "hashSunat": "Hash Sunat",
+      "xmlSunat": "Xml Sunat",
+      "estadoSunat": "Estado Sunat",
+      "emitidoEn": "Emitido En",
+      "creadoPor": "Creado Por",
+      "fechaCreacion": "Fecha Creacion",
+      "actualizadoPor": "Actualizado Por",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "pedido": "Pedido"
+    }
+  }
+}

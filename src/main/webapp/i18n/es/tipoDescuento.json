@@ -1,0 +1,9 @@
+{
+  "ejemplo07App": {
+    "TipoDescuento": {
+      "null": "",
+      "PORCENTAJE": "PORCENTAJE",
+      "MONTO_FIJO": "MONTO_FIJO"
+    }
+  }
+}

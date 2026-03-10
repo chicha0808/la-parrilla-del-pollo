@@ -1,0 +1,25 @@
+{
+  "ejemplo07App": {
+    "ambiente": {
+      "home": {
+        "title": "Ambientes",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Ambiente",
+        "createOrEditLabel": "Create or edit a Ambiente",
+        "notFound": "No Ambientes found"
+      },
+      "created": "A new Ambiente is created with identifier {{ param }}",
+      "updated": "A Ambiente is updated with identifier {{ param }}",
+      "deleted": "A Ambiente is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Ambiente {{ id }}?"
+      },
+      "detail": {
+        "title": "Ambiente"
+      },
+      "id": "ID",
+      "nombre": "Nombre",
+      "descripcion": "Descripcion"
+    }
+  }
+}

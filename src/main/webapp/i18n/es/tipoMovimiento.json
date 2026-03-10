@@ -1,0 +1,9 @@
+{
+  "ejemplo07App": {
+    "TipoMovimiento": {
+      "null": "",
+      "INGRESO": "INGRESO",
+      "EGRESO": "EGRESO"
+    }
+  }
+}

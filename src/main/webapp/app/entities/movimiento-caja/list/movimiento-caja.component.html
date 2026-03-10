@@ -1,0 +1,205 @@
+<div>
+  <h2 id="page-heading" data-cy="MovimientoCajaHeading">
+    <span jhiTranslate="ejemplo07App.movimientoCaja.home.title">Movimiento Cajas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="ejemplo07App.movimientoCaja.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-movimiento-caja"
+        [routerLink]="['/movimiento-caja/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="ejemplo07App.movimientoCaja.home.createLabel">Create a new Movimiento Caja</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (movimientoCajas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="ejemplo07App.movimientoCaja.home.notFound">No Movimiento Cajas found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipo">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.tipo">Tipo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="monto">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.monto">Monto</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="descripcion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.descripcion">Descripcion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaHora">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.fechaHora">Fecha Hora</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="comprobante">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.comprobante">Comprobante</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.creadoPor">Creado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.fechaCreacion">Fecha Creacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualizadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.actualizadoPor">Actualizado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.fechaActualizacion">Fecha Actualizacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cajero.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.cajero">Cajero</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="turnoCaja.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.movimientoCaja.turnoCaja">Turno Caja</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (movimientoCaja of movimientoCajas(); track trackId(movimientoCaja)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/movimiento-caja', movimientoCaja.id, 'view']">{{ movimientoCaja.id }}</a>
+              </td>
+              <td [jhiTranslate]="'ejemplo07App.TipoMovimiento.' + (movimientoCaja.tipo ?? 'null')">
+                {{ { null: '', INGRESO: 'INGRESO', EGRESO: 'EGRESO' }[movimientoCaja.tipo ?? 'null'] }}
+              </td>
+              <td>{{ movimientoCaja.monto }}</td>
+              <td>{{ movimientoCaja.descripcion }}</td>
+              <td>{{ movimientoCaja.fechaHora | formatMediumDatetime }}</td>
+              <td>{{ movimientoCaja.comprobante }}</td>
+              <td>{{ movimientoCaja.creadoPor }}</td>
+              <td>{{ movimientoCaja.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ movimientoCaja.actualizadoPor }}</td>
+              <td>{{ movimientoCaja.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>
+                @if (movimientoCaja.cajero) {
+                  <div>
+                    <a [routerLink]="['/usuario-sistema', movimientoCaja.cajero.id, 'view']">{{ movimientoCaja.cajero.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (movimientoCaja.turnoCaja) {
+                  <div>
+                    <a [routerLink]="['/turno-caja', movimientoCaja.turnoCaja.id, 'view']">{{ movimientoCaja.turnoCaja.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/movimiento-caja', movimientoCaja.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/movimiento-caja', movimientoCaja.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(movimientoCaja)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (movimientoCajas().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

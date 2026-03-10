@@ -1,0 +1,84 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (movimientoCaja(); as movimientoCajaRef) {
+      <div>
+        <h2 data-cy="movimientoCajaDetailsHeading"><span jhiTranslate="ejemplo07App.movimientoCaja.detail.title">Movimiento Caja</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ movimientoCajaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.tipo">Tipo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'ejemplo07App.TipoMovimiento.' + (movimientoCajaRef.tipo ?? 'null')">{{
+              { null: '', INGRESO: 'INGRESO', EGRESO: 'EGRESO' }[movimientoCajaRef.tipo ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.monto">Monto</span></dt>
+          <dd>
+            <span>{{ movimientoCajaRef.monto }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.descripcion">Descripcion</span></dt>
+          <dd>
+            <span>{{ movimientoCajaRef.descripcion }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.fechaHora">Fecha Hora</span></dt>
+          <dd>
+            <span>{{ movimientoCajaRef.fechaHora | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.comprobante">Comprobante</span></dt>
+          <dd>
+            <span>{{ movimientoCajaRef.comprobante }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.creadoPor">Creado Por</span></dt>
+          <dd>
+            <span>{{ movimientoCajaRef.creadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ movimientoCajaRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.actualizadoPor">Actualizado Por</span></dt>
+          <dd>
+            <span>{{ movimientoCajaRef.actualizadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ movimientoCajaRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.cajero">Cajero</span></dt>
+          <dd>
+            @if (movimientoCaja()!.cajero) {
+              <div>
+                <a [routerLink]="['/usuario-sistema', movimientoCaja()!.cajero?.id, 'view']">{{ movimientoCajaRef.cajero?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.movimientoCaja.turnoCaja">Turno Caja</span></dt>
+          <dd>
+            @if (movimientoCaja()!.turnoCaja) {
+              <div>
+                <a [routerLink]="['/turno-caja', movimientoCaja()!.turnoCaja?.id, 'view']">{{ movimientoCajaRef.turnoCaja?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/movimiento-caja', movimientoCajaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

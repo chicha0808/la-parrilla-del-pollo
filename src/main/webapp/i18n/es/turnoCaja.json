@@ -1,0 +1,37 @@
+{
+  "ejemplo07App": {
+    "turnoCaja": {
+      "home": {
+        "title": "Turno Cajas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Turno Caja",
+        "createOrEditLabel": "Crear o editar Turno Caja",
+        "notFound": "Ningún Turno Cajas encontrado"
+      },
+      "created": "Un nuevo Turno Caja ha sido creado con el identificador {{ param }}",
+      "updated": "Un Turno Caja ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Turno Caja ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Turno Caja {{ id }}?"
+      },
+      "detail": {
+        "title": "Turno Caja"
+      },
+      "id": "ID",
+      "fechaApertura": "Fecha Apertura",
+      "montoApertura": "Monto Apertura",
+      "fechaCierre": "Fecha Cierre",
+      "montoEfectivoReal": "Monto Efectivo Real",
+      "montoEsperado": "Monto Esperado",
+      "diferencia": "Diferencia",
+      "observaciones": "Observaciones",
+      "estado": "Estado",
+      "creadoPor": "Creado Por",
+      "fechaCreacion": "Fecha Creacion",
+      "actualizadoPor": "Actualizado Por",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "movimientos": "Movimientos",
+      "cajero": "Cajero"
+    }
+  }
+}

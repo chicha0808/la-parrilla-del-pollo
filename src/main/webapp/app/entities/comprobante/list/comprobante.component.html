@@ -1,0 +1,246 @@
+<div>
+  <h2 id="page-heading" data-cy="ComprobanteHeading">
+    <span jhiTranslate="ejemplo07App.comprobante.home.title">Comprobantes</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="ejemplo07App.comprobante.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-comprobante"
+        [routerLink]="['/comprobante/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="ejemplo07App.comprobante.home.createLabel">Create a new Comprobante</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (comprobantes().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="ejemplo07App.comprobante.home.notFound">No Comprobantes found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="serie">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.serie">Serie</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="correlativo">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.correlativo">Correlativo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipo">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.tipo">Tipo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rucEmisor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.rucEmisor">Ruc Emisor</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="razonSocialEmisor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.razonSocialEmisor">Razon Social Emisor</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="subtotal">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.subtotal">Subtotal</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="igv">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.igv">Igv</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="total">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.total">Total</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="hashSunat">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.hashSunat">Hash Sunat</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="xmlSunat">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.xmlSunat">Xml Sunat</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="estadoSunat">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.estadoSunat">Estado Sunat</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="emitidoEn">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.emitidoEn">Emitido En</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.creadoPor">Creado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.fechaCreacion">Fecha Creacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualizadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.actualizadoPor">Actualizado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.fechaActualizacion">Fecha Actualizacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pedido.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.comprobante.pedido">Pedido</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (comprobante of comprobantes(); track trackId(comprobante)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/comprobante', comprobante.id, 'view']">{{ comprobante.id }}</a>
+              </td>
+              <td>{{ comprobante.serie }}</td>
+              <td>{{ comprobante.correlativo }}</td>
+              <td [jhiTranslate]="'ejemplo07App.TipoComprobante.' + (comprobante.tipo ?? 'null')">
+                {{ { null: '', BOLETA: 'BOLETA', FACTURA: 'FACTURA', TICKET_NO_FISCAL: 'TICKET_NO_FISCAL' }[comprobante.tipo ?? 'null'] }}
+              </td>
+              <td>{{ comprobante.rucEmisor }}</td>
+              <td>{{ comprobante.razonSocialEmisor }}</td>
+              <td>{{ comprobante.subtotal }}</td>
+              <td>{{ comprobante.igv }}</td>
+              <td>{{ comprobante.total }}</td>
+              <td>{{ comprobante.hashSunat }}</td>
+              <td>{{ comprobante.xmlSunat }}</td>
+              <td [jhiTranslate]="'ejemplo07App.EstadoSunat.' + (comprobante.estadoSunat ?? 'null')">
+                {{
+                  { null: '', PENDIENTE: 'PENDIENTE', ACEPTADO: 'ACEPTADO', RECHAZADO: 'RECHAZADO', BAJA: 'BAJA' }[
+                    comprobante.estadoSunat ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ comprobante.emitidoEn | formatMediumDatetime }}</td>
+              <td>{{ comprobante.creadoPor }}</td>
+              <td>{{ comprobante.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ comprobante.actualizadoPor }}</td>
+              <td>{{ comprobante.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>
+                @if (comprobante.pedido) {
+                  <div>
+                    <a [routerLink]="['/pedido', comprobante.pedido.id, 'view']">{{ comprobante.pedido.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/comprobante', comprobante.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/comprobante', comprobante.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(comprobante)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (comprobantes().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page, totalItems, itemsPerPage }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems"
+          [page]="page"
+          [pageSize]="itemsPerPage"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        ></ngb-pagination>
+      </div>
+    </div>
+  }
+</div>

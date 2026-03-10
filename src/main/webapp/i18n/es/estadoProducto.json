@@ -1,0 +1,11 @@
+{
+  "ejemplo07App": {
+    "EstadoProducto": {
+      "null": "",
+      "DISPONIBLE": "DISPONIBLE",
+      "INACTIVO": "INACTIVO",
+      "SIN_STOCK": "SIN_STOCK",
+      "AGOTADO_HOY": "AGOTADO_HOY"
+    }
+  }
+}

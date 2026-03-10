@@ -1,0 +1,90 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (producto(); as productoRef) {
+      <div>
+        <h2 data-cy="productoDetailsHeading"><span jhiTranslate="ejemplo07App.producto.detail.title">Producto</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ productoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.codigo">Codigo</span></dt>
+          <dd>
+            <span>{{ productoRef.codigo }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.nombre">Nombre</span></dt>
+          <dd>
+            <span>{{ productoRef.nombre }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.descripcion">Descripcion</span></dt>
+          <dd>
+            <span>{{ productoRef.descripcion }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.precio">Precio</span></dt>
+          <dd>
+            <span>{{ productoRef.precio }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.esCombo">Es Combo</span></dt>
+          <dd>
+            <span>{{ productoRef.esCombo }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'ejemplo07App.EstadoProducto.' + (productoRef.estado ?? 'null')">{{
+              { null: '', DISPONIBLE: 'DISPONIBLE', INACTIVO: 'INACTIVO', SIN_STOCK: 'SIN_STOCK', AGOTADO_HOY: 'AGOTADO_HOY' }[
+                productoRef.estado ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.imagenUrl">Imagen Url</span></dt>
+          <dd>
+            <span>{{ productoRef.imagenUrl }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.tiempoPreparacion">Tiempo Preparacion</span></dt>
+          <dd>
+            <span>{{ productoRef.tiempoPreparacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.creadoPor">Creado Por</span></dt>
+          <dd>
+            <span>{{ productoRef.creadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ productoRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.actualizadoPor">Actualizado Por</span></dt>
+          <dd>
+            <span>{{ productoRef.actualizadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ productoRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.producto.categoria">Categoria</span></dt>
+          <dd>
+            @if (producto()!.categoria) {
+              <div>
+                <a [routerLink]="['/categoria', producto()!.categoria?.id, 'view']">{{ productoRef.categoria?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/producto', productoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,155 @@
+<div>
+  <h2 id="page-heading" data-cy="DetallePedidoHeading">
+    <span jhiTranslate="ejemplo07App.detallePedido.home.title">Detalle Pedidos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="ejemplo07App.detallePedido.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-detalle-pedido"
+        [routerLink]="['/detalle-pedido/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="ejemplo07App.detallePedido.home.createLabel">Create a new Detalle Pedido</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (detallePedidos().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="ejemplo07App.detallePedido.home.notFound">No Detalle Pedidos found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cantidad">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.detallePedido.cantidad">Cantidad</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="precioUnitario">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.detallePedido.precioUnitario">Precio Unitario</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="subtotal">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.detallePedido.subtotal">Subtotal</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="descuento">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.detallePedido.descuento">Descuento</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nota">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.detallePedido.nota">Nota</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="producto.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.detallePedido.producto">Producto</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="variante.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.detallePedido.variante">Variante</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pedido.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.detallePedido.pedido">Pedido</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody infinite-scroll (scrolled)="loadNextPage()" [infiniteScrollDisabled]="!hasMorePage()" [infiniteScrollDistance]="0">
+          @for (detallePedido of detallePedidos(); track trackId(detallePedido)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/detalle-pedido', detallePedido.id, 'view']">{{ detallePedido.id }}</a>
+              </td>
+              <td>{{ detallePedido.cantidad }}</td>
+              <td>{{ detallePedido.precioUnitario }}</td>
+              <td>{{ detallePedido.subtotal }}</td>
+              <td>{{ detallePedido.descuento }}</td>
+              <td>{{ detallePedido.nota }}</td>
+              <td>
+                @if (detallePedido.producto) {
+                  <div>
+                    <a [routerLink]="['/producto', detallePedido.producto.id, 'view']">{{ detallePedido.producto.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (detallePedido.variante) {
+                  <div>
+                    <a [routerLink]="['/variante-producto', detallePedido.variante.id, 'view']">{{ detallePedido.variante.id }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (detallePedido.pedido) {
+                  <div>
+                    <a [routerLink]="['/pedido', detallePedido.pedido.id, 'view']">{{ detallePedido.pedido.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/detalle-pedido', detallePedido.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/detalle-pedido', detallePedido.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(detallePedido)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

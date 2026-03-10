@@ -1,0 +1,238 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-insumo-heading" data-cy="InsumoCreateUpdateHeading" jhiTranslate="ejemplo07App.insumo.home.createOrEditLabel">
+        Create or edit a Insumo
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="ejemplo07App.insumo.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let nombreRef = editForm.get('nombre')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_nombre" jhiTranslate="ejemplo07App.insumo.nombre">Nombre</label>
+          <input type="text" class="form-control" name="nombre" id="field_nombre" data-cy="nombre" formControlName="nombre" />
+          @if (nombreRef.invalid && (nombreRef.dirty || nombreRef.touched)) {
+            <div>
+              @if (editForm.get('nombre')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('nombre')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                  >This field cannot be longer than 100 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let unidadMedidaRef = editForm.get('unidadMedida')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_unidadMedida" jhiTranslate="ejemplo07App.insumo.unidadMedida">Unidad Medida</label>
+          <input
+            type="text"
+            class="form-control"
+            name="unidadMedida"
+            id="field_unidadMedida"
+            data-cy="unidadMedida"
+            formControlName="unidadMedida"
+          />
+          @if (unidadMedidaRef.invalid && (unidadMedidaRef.dirty || unidadMedidaRef.touched)) {
+            <div>
+              @if (editForm.get('unidadMedida')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('unidadMedida')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '20' }"
+                  >This field cannot be longer than 20 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let stockActualRef = editForm.get('stockActual')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_stockActual" jhiTranslate="ejemplo07App.insumo.stockActual">Stock Actual</label>
+          <input
+            type="number"
+            class="form-control"
+            name="stockActual"
+            id="field_stockActual"
+            data-cy="stockActual"
+            formControlName="stockActual"
+          />
+          @if (stockActualRef.invalid && (stockActualRef.dirty || stockActualRef.touched)) {
+            <div>
+              @if (editForm.get('stockActual')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('stockActual')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('stockActual')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let stockMinimoRef = editForm.get('stockMinimo')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_stockMinimo" jhiTranslate="ejemplo07App.insumo.stockMinimo">Stock Minimo</label>
+          <input
+            type="number"
+            class="form-control"
+            name="stockMinimo"
+            id="field_stockMinimo"
+            data-cy="stockMinimo"
+            formControlName="stockMinimo"
+          />
+          @if (stockMinimoRef.invalid && (stockMinimoRef.dirty || stockMinimoRef.touched)) {
+            <div>
+              @if (editForm.get('stockMinimo')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('stockMinimo')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('stockMinimo')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let costoUnitarioRef = editForm.get('costoUnitario')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_costoUnitario" jhiTranslate="ejemplo07App.insumo.costoUnitario">Costo Unitario</label>
+          <input
+            type="number"
+            class="form-control"
+            name="costoUnitario"
+            id="field_costoUnitario"
+            data-cy="costoUnitario"
+            formControlName="costoUnitario"
+          />
+          @if (costoUnitarioRef.invalid && (costoUnitarioRef.dirty || costoUnitarioRef.touched)) {
+            <div>
+              @if (editForm.get('costoUnitario')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('costoUnitario')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let creadoPorRef = editForm.get('creadoPor')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_creadoPor" jhiTranslate="ejemplo07App.insumo.creadoPor">Creado Por</label>
+          <input type="text" class="form-control" name="creadoPor" id="field_creadoPor" data-cy="creadoPor" formControlName="creadoPor" />
+          @if (creadoPorRef.invalid && (creadoPorRef.dirty || creadoPorRef.touched)) {
+            <div>
+              @if (editForm.get('creadoPor')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fechaCreacion" jhiTranslate="ejemplo07App.insumo.fechaCreacion">Fecha Creacion</label>
+          <div class="d-flex">
+            <input
+              id="field_fechaCreacion"
+              data-cy="fechaCreacion"
+              type="datetime-local"
+              class="form-control"
+              name="fechaCreacion"
+              formControlName="fechaCreacion"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let actualizadoPorRef = editForm.get('actualizadoPor')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_actualizadoPor" jhiTranslate="ejemplo07App.insumo.actualizadoPor">Actualizado Por</label>
+          <input
+            type="text"
+            class="form-control"
+            name="actualizadoPor"
+            id="field_actualizadoPor"
+            data-cy="actualizadoPor"
+            formControlName="actualizadoPor"
+          />
+          @if (actualizadoPorRef.invalid && (actualizadoPorRef.dirty || actualizadoPorRef.touched)) {
+            <div>
+              @if (editForm.get('actualizadoPor')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fechaActualizacion" jhiTranslate="ejemplo07App.insumo.fechaActualizacion"
+            >Fecha Actualizacion</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_fechaActualizacion"
+              data-cy="fechaActualizacion"
+              type="datetime-local"
+              class="form-control"
+              name="fechaActualizacion"
+              formControlName="fechaActualizacion"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

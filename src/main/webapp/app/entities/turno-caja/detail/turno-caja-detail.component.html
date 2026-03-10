@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (turnoCaja(); as turnoCajaRef) {
+      <div>
+        <h2 data-cy="turnoCajaDetailsHeading"><span jhiTranslate="ejemplo07App.turnoCaja.detail.title">Turno Caja</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.fechaApertura">Fecha Apertura</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.fechaApertura | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.montoApertura">Monto Apertura</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.montoApertura }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.fechaCierre">Fecha Cierre</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.fechaCierre | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.montoEfectivoReal">Monto Efectivo Real</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.montoEfectivoReal }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.montoEsperado">Monto Esperado</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.montoEsperado }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.diferencia">Diferencia</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.diferencia }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.observaciones">Observaciones</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.observaciones }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'ejemplo07App.EstadoTurno.' + (turnoCajaRef.estado ?? 'null')">{{
+              { null: '', ABIERTO: 'ABIERTO', CERRADO: 'CERRADO' }[turnoCajaRef.estado ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.creadoPor">Creado Por</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.creadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.actualizadoPor">Actualizado Por</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.actualizadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ turnoCajaRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.turnoCaja.cajero">Cajero</span></dt>
+          <dd>
+            @if (turnoCaja()!.cajero) {
+              <div>
+                <a [routerLink]="['/usuario-sistema', turnoCaja()!.cajero?.id, 'view']">{{ turnoCajaRef.cajero?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/turno-caja', turnoCajaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

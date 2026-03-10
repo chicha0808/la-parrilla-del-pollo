@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (itemCombo(); as itemComboRef) {
+      <div>
+        <h2 data-cy="itemComboDetailsHeading"><span jhiTranslate="ejemplo07App.itemCombo.detail.title">Item Combo</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ itemComboRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.itemCombo.cantidad">Cantidad</span></dt>
+          <dd>
+            <span>{{ itemComboRef.cantidad }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.itemCombo.descripcionOpcional">Descripcion Opcional</span></dt>
+          <dd>
+            <span>{{ itemComboRef.descripcionOpcional }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.itemCombo.productoHijo">Producto Hijo</span></dt>
+          <dd>
+            @if (itemCombo()!.productoHijo) {
+              <div>
+                <a [routerLink]="['/producto', itemCombo()!.productoHijo?.id, 'view']">{{ itemComboRef.productoHijo?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.itemCombo.productoPadre">Producto Padre</span></dt>
+          <dd>
+            @if (itemCombo()!.productoPadre) {
+              <div>
+                <a [routerLink]="['/producto', itemCombo()!.productoPadre?.id, 'view']">{{ itemComboRef.productoPadre?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/item-combo', itemComboRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

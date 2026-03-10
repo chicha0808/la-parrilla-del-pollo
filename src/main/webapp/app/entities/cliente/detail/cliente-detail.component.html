@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (cliente(); as clienteRef) {
+      <div>
+        <h2 data-cy="clienteDetailsHeading"><span jhiTranslate="ejemplo07App.cliente.detail.title">Cliente</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ clienteRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.nombres">Nombres</span></dt>
+          <dd>
+            <span>{{ clienteRef.nombres }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.apellidos">Apellidos</span></dt>
+          <dd>
+            <span>{{ clienteRef.apellidos }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.dni">Dni</span></dt>
+          <dd>
+            <span>{{ clienteRef.dni }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.ruc">Ruc</span></dt>
+          <dd>
+            <span>{{ clienteRef.ruc }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.telefono">Telefono</span></dt>
+          <dd>
+            <span>{{ clienteRef.telefono }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.correo">Correo</span></dt>
+          <dd>
+            <span>{{ clienteRef.correo }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.direccion">Direccion</span></dt>
+          <dd>
+            <span>{{ clienteRef.direccion }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.puntosFidelidad">Puntos Fidelidad</span></dt>
+          <dd>
+            <span>{{ clienteRef.puntosFidelidad }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.fechaRegistro">Fecha Registro</span></dt>
+          <dd>
+            <span>{{ clienteRef.fechaRegistro | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.creadoPor">Creado Por</span></dt>
+          <dd>
+            <span>{{ clienteRef.creadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ clienteRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.actualizadoPor">Actualizado Por</span></dt>
+          <dd>
+            <span>{{ clienteRef.actualizadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.cliente.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ clienteRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/cliente', clienteRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

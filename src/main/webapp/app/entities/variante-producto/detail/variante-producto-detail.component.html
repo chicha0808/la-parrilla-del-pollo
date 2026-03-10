@@ -1,0 +1,52 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (varianteProducto(); as varianteProductoRef) {
+      <div>
+        <h2 data-cy="varianteProductoDetailsHeading">
+          <span jhiTranslate="ejemplo07App.varianteProducto.detail.title">Variante Producto</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ varianteProductoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.varianteProducto.nombre">Nombre</span></dt>
+          <dd>
+            <span>{{ varianteProductoRef.nombre }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.varianteProducto.precio">Precio</span></dt>
+          <dd>
+            <span>{{ varianteProductoRef.precio }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.varianteProducto.disponible">Disponible</span></dt>
+          <dd>
+            <span>{{ varianteProductoRef.disponible }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.varianteProducto.producto">Producto</span></dt>
+          <dd>
+            @if (varianteProducto()!.producto) {
+              <div>
+                <a [routerLink]="['/producto', varianteProducto()!.producto?.id, 'view']">{{ varianteProductoRef.producto?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/variante-producto', varianteProductoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

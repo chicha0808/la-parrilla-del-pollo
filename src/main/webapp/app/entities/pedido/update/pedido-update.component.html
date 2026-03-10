@@ -1,0 +1,416 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-pedido-heading" data-cy="PedidoCreateUpdateHeading" jhiTranslate="ejemplo07App.pedido.home.createOrEditLabel">
+        Create or edit a Pedido
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="ejemplo07App.pedido.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let numeroPedidoRef = editForm.get('numeroPedido')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_numeroPedido" jhiTranslate="ejemplo07App.pedido.numeroPedido">Numero Pedido</label>
+          <input
+            type="text"
+            class="form-control"
+            name="numeroPedido"
+            id="field_numeroPedido"
+            data-cy="numeroPedido"
+            formControlName="numeroPedido"
+          />
+          @if (numeroPedidoRef.invalid && (numeroPedidoRef.dirty || numeroPedidoRef.touched)) {
+            <div>
+              @if (editForm.get('numeroPedido')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('numeroPedido')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '20' }"
+                  >This field cannot be longer than 20 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let fechaHoraRef = editForm.get('fechaHora')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_fechaHora" jhiTranslate="ejemplo07App.pedido.fechaHora">Fecha Hora</label>
+          <div class="d-flex">
+            <input
+              id="field_fechaHora"
+              data-cy="fechaHora"
+              type="datetime-local"
+              class="form-control"
+              name="fechaHora"
+              formControlName="fechaHora"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (fechaHoraRef.invalid && (fechaHoraRef.dirty || fechaHoraRef.touched)) {
+            <div>
+              @if (editForm.get('fechaHora')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('fechaHora')?.errors?.datetimelocal"
+                jhiTranslate="entity.validation.datetimelocal"
+                >This field should be a date and time.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let tipoPedidoRef = editForm.get('tipoPedido')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_tipoPedido" jhiTranslate="ejemplo07App.pedido.tipoPedido">Tipo Pedido</label>
+          <select class="form-control" name="tipoPedido" formControlName="tipoPedido" id="field_tipoPedido" data-cy="tipoPedido">
+            <option [ngValue]="null">{{ 'ejemplo07App.TipoPedido.null' | translate }}</option>
+            @for (tipoPedido of tipoPedidoValues; track $index) {
+              <option [value]="tipoPedido">{{ 'ejemplo07App.TipoPedido.' + tipoPedido | translate }}</option>
+            }
+          </select>
+          @if (tipoPedidoRef.invalid && (tipoPedidoRef.dirty || tipoPedidoRef.touched)) {
+            <div>
+              @if (editForm.get('tipoPedido')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let estadoPedidoRef = editForm.get('estadoPedido')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_estadoPedido" jhiTranslate="ejemplo07App.pedido.estadoPedido">Estado Pedido</label>
+          <select class="form-control" name="estadoPedido" formControlName="estadoPedido" id="field_estadoPedido" data-cy="estadoPedido">
+            <option [ngValue]="null">{{ 'ejemplo07App.EstadoPedido.null' | translate }}</option>
+            @for (estadoPedido of estadoPedidoValues; track $index) {
+              <option [value]="estadoPedido">{{ 'ejemplo07App.EstadoPedido.' + estadoPedido | translate }}</option>
+            }
+          </select>
+          @if (estadoPedidoRef.invalid && (estadoPedidoRef.dirty || estadoPedidoRef.touched)) {
+            <div>
+              @if (editForm.get('estadoPedido')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let subtotalRef = editForm.get('subtotal')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_subtotal" jhiTranslate="ejemplo07App.pedido.subtotal">Subtotal</label>
+          <input type="number" class="form-control" name="subtotal" id="field_subtotal" data-cy="subtotal" formControlName="subtotal" />
+          @if (subtotalRef.invalid && (subtotalRef.dirty || subtotalRef.touched)) {
+            <div>
+              @if (editForm.get('subtotal')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('subtotal')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('subtotal')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let descuentoRef = editForm.get('descuento')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_descuento" jhiTranslate="ejemplo07App.pedido.descuento">Descuento</label>
+          <input type="number" class="form-control" name="descuento" id="field_descuento" data-cy="descuento" formControlName="descuento" />
+          @if (descuentoRef.invalid && (descuentoRef.dirty || descuentoRef.touched)) {
+            <div>
+              @if (editForm.get('descuento')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('descuento')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let totalRef = editForm.get('total')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_total" jhiTranslate="ejemplo07App.pedido.total">Total</label>
+          <input type="number" class="form-control" name="total" id="field_total" data-cy="total" formControlName="total" />
+          @if (totalRef.invalid && (totalRef.dirty || totalRef.touched)) {
+            <div>
+              @if (editForm.get('total')?.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">This field is required.</small>
+              }
+              @if (editForm.get('total')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '0' }"
+                  >This field should be at least 0.</small
+                >
+              }
+              <small class="form-text text-danger" [hidden]="!editForm.get('total')?.errors?.number" jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let observacionesRef = editForm.get('observaciones')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_observaciones" jhiTranslate="ejemplo07App.pedido.observaciones">Observaciones</label>
+          <input
+            type="text"
+            class="form-control"
+            name="observaciones"
+            id="field_observaciones"
+            data-cy="observaciones"
+            formControlName="observaciones"
+          />
+          @if (observacionesRef.invalid && (observacionesRef.dirty || observacionesRef.touched)) {
+            <div>
+              @if (editForm.get('observaciones')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '500' }"
+                  >This field cannot be longer than 500 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let numeroPaxRef = editForm.get('numeroPax')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_numeroPax" jhiTranslate="ejemplo07App.pedido.numeroPax">Numero Pax</label>
+          <input type="number" class="form-control" name="numeroPax" id="field_numeroPax" data-cy="numeroPax" formControlName="numeroPax" />
+          @if (numeroPaxRef.invalid && (numeroPaxRef.dirty || numeroPaxRef.touched)) {
+            <div>
+              @if (editForm.get('numeroPax')?.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '1' }"
+                  >This field should be at least 1.</small
+                >
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!editForm.get('numeroPax')?.errors?.number"
+                jhiTranslate="entity.validation.number"
+                >This field should be a number.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_horaEntrega" jhiTranslate="ejemplo07App.pedido.horaEntrega">Hora Entrega</label>
+          <div class="d-flex">
+            <input
+              id="field_horaEntrega"
+              data-cy="horaEntrega"
+              type="datetime-local"
+              class="form-control"
+              name="horaEntrega"
+              formControlName="horaEntrega"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let creadoPorRef = editForm.get('creadoPor')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_creadoPor" jhiTranslate="ejemplo07App.pedido.creadoPor">Creado Por</label>
+          <input type="text" class="form-control" name="creadoPor" id="field_creadoPor" data-cy="creadoPor" formControlName="creadoPor" />
+          @if (creadoPorRef.invalid && (creadoPorRef.dirty || creadoPorRef.touched)) {
+            <div>
+              @if (editForm.get('creadoPor')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fechaCreacion" jhiTranslate="ejemplo07App.pedido.fechaCreacion">Fecha Creacion</label>
+          <div class="d-flex">
+            <input
+              id="field_fechaCreacion"
+              data-cy="fechaCreacion"
+              type="datetime-local"
+              class="form-control"
+              name="fechaCreacion"
+              formControlName="fechaCreacion"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let actualizadoPorRef = editForm.get('actualizadoPor')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_actualizadoPor" jhiTranslate="ejemplo07App.pedido.actualizadoPor">Actualizado Por</label>
+          <input
+            type="text"
+            class="form-control"
+            name="actualizadoPor"
+            id="field_actualizadoPor"
+            data-cy="actualizadoPor"
+            formControlName="actualizadoPor"
+          />
+          @if (actualizadoPorRef.invalid && (actualizadoPorRef.dirty || actualizadoPorRef.touched)) {
+            <div>
+              @if (editForm.get('actualizadoPor')?.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >This field cannot be longer than 50 characters.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fechaActualizacion" jhiTranslate="ejemplo07App.pedido.fechaActualizacion"
+            >Fecha Actualizacion</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_fechaActualizacion"
+              data-cy="fechaActualizacion"
+              type="datetime-local"
+              class="form-control"
+              name="fechaActualizacion"
+              formControlName="fechaActualizacion"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_direccionDelivery" jhiTranslate="ejemplo07App.pedido.direccionDelivery"
+            >Direccion Delivery</label
+          >
+          <select
+            class="form-control"
+            id="field_direccionDelivery"
+            data-cy="direccionDelivery"
+            name="direccionDelivery"
+            formControlName="direccionDelivery"
+            [compareWith]="compareDireccionDelivery"
+          >
+            <option [ngValue]="null"></option>
+            @for (direccionDeliveryOption of direccionDeliveriesCollection; track $index) {
+              <option [ngValue]="direccionDeliveryOption">{{ direccionDeliveryOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cajero" jhiTranslate="ejemplo07App.pedido.cajero">Cajero</label>
+          <select
+            class="form-control"
+            id="field_cajero"
+            data-cy="cajero"
+            name="cajero"
+            formControlName="cajero"
+            [compareWith]="compareUsuarioSistema"
+          >
+            <option [ngValue]="null"></option>
+            @for (usuarioSistemaOption of usuarioSistemasSharedCollection; track $index) {
+              <option [ngValue]="usuarioSistemaOption">{{ usuarioSistemaOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_mesa" jhiTranslate="ejemplo07App.pedido.mesa">Mesa</label>
+          <select class="form-control" id="field_mesa" data-cy="mesa" name="mesa" formControlName="mesa" [compareWith]="compareMesa">
+            <option [ngValue]="null"></option>
+            @for (mesaOption of mesasSharedCollection; track $index) {
+              <option [ngValue]="mesaOption">{{ mesaOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_cliente" jhiTranslate="ejemplo07App.pedido.cliente">Cliente</label>
+          <select
+            class="form-control"
+            id="field_cliente"
+            data-cy="cliente"
+            name="cliente"
+            formControlName="cliente"
+            [compareWith]="compareCliente"
+          >
+            <option [ngValue]="null"></option>
+            @for (clienteOption of clientesSharedCollection; track $index) {
+              <option [ngValue]="clienteOption">{{ clienteOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_turnoCaja" jhiTranslate="ejemplo07App.pedido.turnoCaja">Turno Caja</label>
+          <select
+            class="form-control"
+            id="field_turnoCaja"
+            data-cy="turnoCaja"
+            name="turnoCaja"
+            formControlName="turnoCaja"
+            [compareWith]="compareTurnoCaja"
+          >
+            <option [ngValue]="null"></option>
+            @for (turnoCajaOption of turnoCajasSharedCollection; track $index) {
+              <option [ngValue]="turnoCajaOption">{{ turnoCajaOption.id }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="field_promociones" jhiTranslate="ejemplo07App.pedido.promociones">Promociones</label>
+          <select
+            class="form-control"
+            id="field_promociones"
+            data-cy="promociones"
+            multiple
+            name="promociones"
+            formControlName="promociones"
+            [compareWith]="comparePromocion"
+          >
+            @for (promocionOption of promocionsSharedCollection; track $index) {
+              <option [ngValue]="promocionOption">{{ promocionOption.id }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span jhiTranslate="entity.action.cancel">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span jhiTranslate="entity.action.save">Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

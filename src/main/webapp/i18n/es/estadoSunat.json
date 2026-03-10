@@ -1,0 +1,11 @@
+{
+  "ejemplo07App": {
+    "EstadoSunat": {
+      "null": "",
+      "PENDIENTE": "PENDIENTE",
+      "ACEPTADO": "ACEPTADO",
+      "RECHAZADO": "RECHAZADO",
+      "BAJA": "BAJA"
+    }
+  }
+}

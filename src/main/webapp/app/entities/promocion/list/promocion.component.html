@@ -1,0 +1,204 @@
+<div>
+  <h2 id="page-heading" data-cy="PromocionHeading">
+    <span jhiTranslate="ejemplo07App.promocion.home.title">Promocions</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="ejemplo07App.promocion.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-promocion"
+        [routerLink]="['/promocion/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="ejemplo07App.promocion.home.createLabel">Create a new Promocion</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (promocions().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="ejemplo07App.promocion.home.notFound">No Promocions found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codigo">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.codigo">Codigo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombre">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.nombre">Nombre</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="descripcion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.descripcion">Descripcion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipoDescuento">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.tipoDescuento">Tipo Descuento</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="valorDescuento">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.valorDescuento">Valor Descuento</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montoMinimo">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.montoMinimo">Monto Minimo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaInicio">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.fechaInicio">Fecha Inicio</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaFin">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.fechaFin">Fecha Fin</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="soloParaLlevar">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.soloParaLlevar">Solo Para Llevar</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.activo">Activo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.creadoPor">Creado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.fechaCreacion">Fecha Creacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualizadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.actualizadoPor">Actualizado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.fechaActualizacion">Fecha Actualizacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pedidos.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.promocion.pedidos">Pedidos</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (promocion of promocions(); track trackId(promocion)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/promocion', promocion.id, 'view']">{{ promocion.id }}</a>
+              </td>
+              <td>{{ promocion.codigo }}</td>
+              <td>{{ promocion.nombre }}</td>
+              <td>{{ promocion.descripcion }}</td>
+              <td [jhiTranslate]="'ejemplo07App.TipoDescuento.' + (promocion.tipoDescuento ?? 'null')">
+                {{ { null: '', PORCENTAJE: 'PORCENTAJE', MONTO_FIJO: 'MONTO_FIJO' }[promocion.tipoDescuento ?? 'null'] }}
+              </td>
+              <td>{{ promocion.valorDescuento }}</td>
+              <td>{{ promocion.montoMinimo }}</td>
+              <td>{{ promocion.fechaInicio | formatMediumDatetime }}</td>
+              <td>{{ promocion.fechaFin | formatMediumDatetime }}</td>
+              <td>{{ promocion.soloParaLlevar }}</td>
+              <td>{{ promocion.activo }}</td>
+              <td>{{ promocion.creadoPor }}</td>
+              <td>{{ promocion.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ promocion.actualizadoPor }}</td>
+              <td>{{ promocion.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>
+                @for (pedidos of promocion.pedidos; track $index; let last = $last) {
+                  <span>
+                    <a class="form-control-static" [routerLink]="['/pedido', pedidos.id, 'view']">{{ pedidos.id }}</a
+                    >{{ last ? '' : ', ' }}
+                  </span>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/promocion', promocion.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/promocion', promocion.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(promocion)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

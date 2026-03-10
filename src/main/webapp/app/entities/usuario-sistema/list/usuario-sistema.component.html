@@ -1,0 +1,161 @@
+<div>
+  <h2 id="page-heading" data-cy="UsuarioSistemaHeading">
+    <span jhiTranslate="ejemplo07App.usuarioSistema.home.title">Usuario Sistemas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="ejemplo07App.usuarioSistema.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-usuario-sistema"
+        [routerLink]="['/usuario-sistema/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="ejemplo07App.usuarioSistema.home.createLabel">Create a new Usuario Sistema</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (usuarioSistemas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="ejemplo07App.usuarioSistema.home.notFound">No Usuario Sistemas found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nombreUsuario">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.usuarioSistema.nombreUsuario">Nombre Usuario</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="contrasena">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.usuarioSistema.contrasena">Contrasena</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.usuarioSistema.activo">Activo</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ultimoAcceso">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.usuarioSistema.ultimoAcceso">Ultimo Acceso</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.usuarioSistema.creadoPor">Creado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.usuarioSistema.fechaCreacion">Fecha Creacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualizadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.usuarioSistema.actualizadoPor">Actualizado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.usuarioSistema.fechaActualizacion">Fecha Actualizacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="empleado.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.usuarioSistema.empleado">Empleado</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (usuarioSistema of usuarioSistemas(); track trackId(usuarioSistema)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/usuario-sistema', usuarioSistema.id, 'view']">{{ usuarioSistema.id }}</a>
+              </td>
+              <td>{{ usuarioSistema.nombreUsuario }}</td>
+              <td>{{ usuarioSistema.contrasena }}</td>
+              <td>{{ usuarioSistema.activo }}</td>
+              <td>{{ usuarioSistema.ultimoAcceso | formatMediumDatetime }}</td>
+              <td>{{ usuarioSistema.creadoPor }}</td>
+              <td>{{ usuarioSistema.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ usuarioSistema.actualizadoPor }}</td>
+              <td>{{ usuarioSistema.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>
+                @if (usuarioSistema.empleado) {
+                  <div>
+                    <a [routerLink]="['/empleado', usuarioSistema.empleado.id, 'view']">{{ usuarioSistema.empleado.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/usuario-sistema', usuarioSistema.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/usuario-sistema', usuarioSistema.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(usuarioSistema)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

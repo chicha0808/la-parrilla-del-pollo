@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (detallePedido(); as detallePedidoRef) {
+      <div>
+        <h2 data-cy="detallePedidoDetailsHeading"><span jhiTranslate="ejemplo07App.detallePedido.detail.title">Detalle Pedido</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ detallePedidoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.detallePedido.cantidad">Cantidad</span></dt>
+          <dd>
+            <span>{{ detallePedidoRef.cantidad }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.detallePedido.precioUnitario">Precio Unitario</span></dt>
+          <dd>
+            <span>{{ detallePedidoRef.precioUnitario }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.detallePedido.subtotal">Subtotal</span></dt>
+          <dd>
+            <span>{{ detallePedidoRef.subtotal }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.detallePedido.descuento">Descuento</span></dt>
+          <dd>
+            <span>{{ detallePedidoRef.descuento }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.detallePedido.nota">Nota</span></dt>
+          <dd>
+            <span>{{ detallePedidoRef.nota }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.detallePedido.producto">Producto</span></dt>
+          <dd>
+            @if (detallePedido()!.producto) {
+              <div>
+                <a [routerLink]="['/producto', detallePedido()!.producto?.id, 'view']">{{ detallePedidoRef.producto?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.detallePedido.variante">Variante</span></dt>
+          <dd>
+            @if (detallePedido()!.variante) {
+              <div>
+                <a [routerLink]="['/variante-producto', detallePedido()!.variante?.id, 'view']">{{ detallePedidoRef.variante?.id }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.detallePedido.pedido">Pedido</span></dt>
+          <dd>
+            @if (detallePedido()!.pedido) {
+              <div>
+                <a [routerLink]="['/pedido', detallePedido()!.pedido?.id, 'view']">{{ detallePedidoRef.pedido?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/detalle-pedido', detallePedidoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

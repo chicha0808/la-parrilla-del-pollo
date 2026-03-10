@@ -1,0 +1,32 @@
+{
+  "ejemplo07App": {
+    "mesa": {
+      "home": {
+        "title": "Mesas",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Mesa",
+        "createOrEditLabel": "Create or edit a Mesa",
+        "notFound": "No Mesas found"
+      },
+      "created": "A new Mesa is created with identifier {{ param }}",
+      "updated": "A Mesa is updated with identifier {{ param }}",
+      "deleted": "A Mesa is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Mesa {{ id }}?"
+      },
+      "detail": {
+        "title": "Mesa"
+      },
+      "id": "ID",
+      "numero": "Numero",
+      "capacidad": "Capacidad",
+      "estado": "Estado",
+      "qrCode": "Qr Code",
+      "creadoPor": "Creado Por",
+      "fechaCreacion": "Fecha Creacion",
+      "actualizadoPor": "Actualizado Por",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "ambiente": "Ambiente"
+    }
+  }
+}

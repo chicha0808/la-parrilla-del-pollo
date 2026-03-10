@@ -1,0 +1,9 @@
+export enum EstadoProducto {
+  DISPONIBLE = 'DISPONIBLE',
+
+  INACTIVO = 'INACTIVO',
+
+  SIN_STOCK = 'SIN_STOCK',
+
+  AGOTADO_HOY = 'AGOTADO_HOY',
+}

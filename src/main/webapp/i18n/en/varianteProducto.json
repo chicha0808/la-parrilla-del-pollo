@@ -1,0 +1,27 @@
+{
+  "ejemplo07App": {
+    "varianteProducto": {
+      "home": {
+        "title": "Variante Productos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Variante Producto",
+        "createOrEditLabel": "Create or edit a Variante Producto",
+        "notFound": "No Variante Productos found"
+      },
+      "created": "A new Variante Producto is created with identifier {{ param }}",
+      "updated": "A Variante Producto is updated with identifier {{ param }}",
+      "deleted": "A Variante Producto is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Variante Producto {{ id }}?"
+      },
+      "detail": {
+        "title": "Variante Producto"
+      },
+      "id": "ID",
+      "nombre": "Nombre",
+      "precio": "Precio",
+      "disponible": "Disponible",
+      "producto": "Producto"
+    }
+  }
+}

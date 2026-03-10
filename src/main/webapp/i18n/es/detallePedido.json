@@ -1,0 +1,31 @@
+{
+  "ejemplo07App": {
+    "detallePedido": {
+      "home": {
+        "title": "Detalle Pedidos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Detalle Pedido",
+        "createOrEditLabel": "Crear o editar Detalle Pedido",
+        "notFound": "Ningún Detalle Pedidos encontrado"
+      },
+      "created": "Un nuevo Detalle Pedido ha sido creado con el identificador {{ param }}",
+      "updated": "Un Detalle Pedido ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Detalle Pedido ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Detalle Pedido {{ id }}?"
+      },
+      "detail": {
+        "title": "Detalle Pedido"
+      },
+      "id": "ID",
+      "cantidad": "Cantidad",
+      "precioUnitario": "Precio Unitario",
+      "subtotal": "Subtotal",
+      "descuento": "Descuento",
+      "nota": "Nota",
+      "producto": "Producto",
+      "variante": "Variante",
+      "pedido": "Pedido"
+    }
+  }
+}

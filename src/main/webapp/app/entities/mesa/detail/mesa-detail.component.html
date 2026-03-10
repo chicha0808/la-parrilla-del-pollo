@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (mesa(); as mesaRef) {
+      <div>
+        <h2 data-cy="mesaDetailsHeading"><span jhiTranslate="ejemplo07App.mesa.detail.title">Mesa</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ mesaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.mesa.numero">Numero</span></dt>
+          <dd>
+            <span>{{ mesaRef.numero }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.mesa.capacidad">Capacidad</span></dt>
+          <dd>
+            <span>{{ mesaRef.capacidad }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.mesa.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'ejemplo07App.EstadoMesa.' + (mesaRef.estado ?? 'null')">{{
+              { null: '', LIBRE: 'LIBRE', OCUPADA: 'OCUPADA', RESERVADA: 'RESERVADA', EN_LIMPIEZA: 'EN_LIMPIEZA' }[mesaRef.estado ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.mesa.qrCode">Qr Code</span></dt>
+          <dd>
+            <span>{{ mesaRef.qrCode }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.mesa.creadoPor">Creado Por</span></dt>
+          <dd>
+            <span>{{ mesaRef.creadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.mesa.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ mesaRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.mesa.actualizadoPor">Actualizado Por</span></dt>
+          <dd>
+            <span>{{ mesaRef.actualizadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.mesa.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ mesaRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.mesa.ambiente">Ambiente</span></dt>
+          <dd>
+            @if (mesa()!.ambiente) {
+              <div>
+                <a [routerLink]="['/ambiente', mesa()!.ambiente?.id, 'view']">{{ mesaRef.ambiente?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/mesa', mesaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

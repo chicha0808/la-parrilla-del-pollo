@@ -1,0 +1,13 @@
+export enum CargoEmpleado {
+  ADMINISTRADOR = 'ADMINISTRADOR',
+
+  CAJERO = 'CAJERO',
+
+  MOZO = 'MOZO',
+
+  COCINERO = 'COCINERO',
+
+  REPARTIDOR = 'REPARTIDOR',
+
+  LIMPIEZA = 'LIMPIEZA',
+}

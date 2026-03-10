@@ -1,0 +1,52 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (direccionDelivery(); as direccionDeliveryRef) {
+      <div>
+        <h2 data-cy="direccionDeliveryDetailsHeading">
+          <span jhiTranslate="ejemplo07App.direccionDelivery.detail.title">Direccion Delivery</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ direccionDeliveryRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.direccionDelivery.direccion">Direccion</span></dt>
+          <dd>
+            <span>{{ direccionDeliveryRef.direccion }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.direccionDelivery.referencia">Referencia</span></dt>
+          <dd>
+            <span>{{ direccionDeliveryRef.referencia }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.direccionDelivery.distrito">Distrito</span></dt>
+          <dd>
+            <span>{{ direccionDeliveryRef.distrito }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.direccionDelivery.telefono">Telefono</span></dt>
+          <dd>
+            <span>{{ direccionDeliveryRef.telefono }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.direccionDelivery.nombreReceptor">Nombre Receptor</span></dt>
+          <dd>
+            <span>{{ direccionDeliveryRef.nombreReceptor }}</span>
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/direccion-delivery', direccionDeliveryRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

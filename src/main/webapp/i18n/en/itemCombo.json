@@ -1,0 +1,27 @@
+{
+  "ejemplo07App": {
+    "itemCombo": {
+      "home": {
+        "title": "Item Combos",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Item Combo",
+        "createOrEditLabel": "Create or edit a Item Combo",
+        "notFound": "No Item Combos found"
+      },
+      "created": "A new Item Combo is created with identifier {{ param }}",
+      "updated": "A Item Combo is updated with identifier {{ param }}",
+      "deleted": "A Item Combo is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Item Combo {{ id }}?"
+      },
+      "detail": {
+        "title": "Item Combo"
+      },
+      "id": "ID",
+      "cantidad": "Cantidad",
+      "descripcionOpcional": "Descripcion Opcional",
+      "productoHijo": "Producto Hijo",
+      "productoPadre": "Producto Padre"
+    }
+  }
+}

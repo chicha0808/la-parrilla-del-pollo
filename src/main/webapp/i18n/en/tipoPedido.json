@@ -1,0 +1,10 @@
+{
+  "ejemplo07App": {
+    "TipoPedido": {
+      "null": "",
+      "EN_LOCAL": "EN_LOCAL",
+      "PARA_LLEVAR": "PARA_LLEVAR",
+      "DELIVERY": "DELIVERY"
+    }
+  }
+}

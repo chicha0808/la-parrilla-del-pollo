@@ -1,0 +1,32 @@
+{
+  "ejemplo07App": {
+    "usuarioSistema": {
+      "home": {
+        "title": "Usuario Sistemas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Usuario Sistema",
+        "createOrEditLabel": "Crear o editar Usuario Sistema",
+        "notFound": "Ningún Usuario Sistemas encontrado"
+      },
+      "created": "Un nuevo Usuario Sistema ha sido creado con el identificador {{ param }}",
+      "updated": "Un Usuario Sistema ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Usuario Sistema ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Usuario Sistema {{ id }}?"
+      },
+      "detail": {
+        "title": "Usuario Sistema"
+      },
+      "id": "ID",
+      "nombreUsuario": "Nombre Usuario",
+      "contrasena": "Contrasena",
+      "activo": "Activo",
+      "ultimoAcceso": "Ultimo Acceso",
+      "creadoPor": "Creado Por",
+      "fechaCreacion": "Fecha Creacion",
+      "actualizadoPor": "Actualizado Por",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "empleado": "Empleado"
+    }
+  }
+}

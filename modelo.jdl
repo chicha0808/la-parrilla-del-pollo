@@ -1,0 +1,368 @@
+// ============================================================
+//  LA PARRIYA DEL POLLO
+//  Sistema de Punto de Venta - Caja Física
+//  JHipster JDL - Versión Corregida
+// ============================================================
+
+// ============================================================
+//  SEGURIDAD Y ACCESO
+// ============================================================
+
+entity Empleado {
+    nombres             String      required maxlength(100)
+    apellidos           String      required maxlength(100)
+    dni                 String      required unique minlength(8) maxlength(8)
+    telefono            String      maxlength(15)
+    cargo               CargoEmpleado required
+    activo              Boolean     required
+    fechaIngreso        LocalDate   required
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+entity UsuarioSistema {
+    nombreUsuario       String  required unique minlength(4) maxlength(50)
+    contrasena          String  required minlength(8)
+    activo              Boolean required
+    ultimoAcceso        Instant
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+// ============================================================
+//  CLIENTES
+// ============================================================
+
+entity Cliente {
+    nombres             String      required maxlength(100)
+    apellidos           String      required maxlength(100)
+    dni                 String      unique minlength(8) maxlength(8)
+    ruc                 String      unique minlength(11) maxlength(11)
+    telefono            String      maxlength(15)
+    correo              String      maxlength(100)
+    direccion           String      maxlength(255)
+    puntosFidelidad     Integer     min(0)
+    fechaRegistro       LocalDate   required
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+// ============================================================
+//  CARTA / MENÚ
+// ============================================================
+
+entity Categoria {
+    nombre              String  required unique maxlength(80)
+    descripcion         String  maxlength(200)
+    icono               String  maxlength(100)
+    orden               Integer min(0)
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+entity Producto {
+    codigo              String          required unique maxlength(30)
+    nombre              String          required maxlength(150)
+    descripcion         String          maxlength(500)
+    precio              BigDecimal      required min(0)
+    esCombo             Boolean         required
+    estado              EstadoProducto  required
+    imagenUrl           String          maxlength(500)
+    tiempoPreparacion   Integer         min(0)
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+entity ItemCombo {
+    cantidad            Integer required min(1)
+    descripcionOpcional String  maxlength(100)
+}
+
+entity VarianteProducto {
+    nombre              String      required maxlength(80)
+    precio              BigDecimal  required min(0)
+    disponible          Boolean     required
+}
+
+// ============================================================
+//  INSUMOS Y STOCK (cocina)
+// ============================================================
+
+entity Insumo {
+    nombre              String      required maxlength(100)
+    unidadMedida        String      required maxlength(20)
+    stockActual         BigDecimal  required min(0)
+    stockMinimo         BigDecimal  required min(0)
+    costoUnitario       BigDecimal  min(0)
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+// ============================================================
+//  MESAS Y AMBIENTES
+// ============================================================
+
+entity Ambiente {
+    nombre              String  required maxlength(80)
+    descripcion         String  maxlength(200)
+}
+
+entity Mesa {
+    numero              Integer     required min(1)
+    capacidad           Integer     required min(1)
+    estado              EstadoMesa  required
+    qrCode              String      maxlength(255)
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+// ============================================================
+//  PROMOCIONES Y DESCUENTOS
+// ============================================================
+
+entity Promocion {
+    codigo              String          maxlength(30) unique
+    nombre              String          required maxlength(100)
+    descripcion         String          maxlength(500)
+    tipoDescuento       TipoDescuento   required
+    valorDescuento      BigDecimal      required min(0)
+    montoMinimo         BigDecimal      min(0)
+    fechaInicio         Instant         required
+    fechaFin            Instant         required
+    soloParaLlevar      Boolean         required
+    activo              Boolean         required
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+// ============================================================
+//  PEDIDO (corazón del sistema de caja)
+// ============================================================
+
+entity Pedido {
+    numeroPedido        String          required unique maxlength(20)
+    fechaHora           Instant         required
+    tipoPedido          TipoPedido      required
+    estadoPedido        EstadoPedido    required
+    subtotal            BigDecimal      required min(0)
+    descuento           BigDecimal      min(0)
+    total               BigDecimal      required min(0)
+    observaciones       String          maxlength(500)
+    numeroPax           Integer         min(1)
+    horaEntrega         Instant
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+entity DetallePedido {
+    cantidad            Integer     required min(1)
+    precioUnitario      BigDecimal  required min(0)
+    subtotal            BigDecimal  required min(0)
+    descuento           BigDecimal  min(0)
+    nota                String      maxlength(200)
+}
+
+entity DireccionDelivery {
+    direccion           String  required maxlength(255)
+    referencia          String  maxlength(200)
+    distrito            String  maxlength(80)
+    telefono            String  required maxlength(15)
+    nombreReceptor      String  required maxlength(100)
+}
+
+// ============================================================
+//  CAJA FÍSICA
+// ============================================================
+
+entity TurnoCaja {
+    fechaApertura       Instant     required
+    montoApertura       BigDecimal  required min(0)
+    fechaCierre         Instant
+    montoEfectivoReal   BigDecimal  min(0)
+    montoEsperado       BigDecimal  min(0)
+    diferencia          BigDecimal
+    observaciones       String      maxlength(500)
+    estado              EstadoTurno required
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+entity MovimientoCaja {
+    tipo                TipoMovimiento  required
+    monto               BigDecimal      required min(0)
+    descripcion         String          required maxlength(300)
+    fechaHora           Instant         required
+    comprobante         String          maxlength(100)
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+// ============================================================
+//  PAGO Y COMPROBANTE (SUNAT)
+// ============================================================
+
+entity Pago {
+    monto               BigDecimal  required min(0)
+    igv                 BigDecimal  required min(0)
+    metodoPago          MetodoPago  required
+    referencia          String      maxlength(100)
+    fechaHora           Instant     required
+    vuelto              BigDecimal  min(0)
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+entity Comprobante {
+    serie               String          required maxlength(5)
+    correlativo         Integer         required min(1)
+    tipo                TipoComprobante required
+    rucEmisor           String          required maxlength(11)
+    razonSocialEmisor   String          required maxlength(200)
+    subtotal            BigDecimal      required min(0)
+    igv                 BigDecimal      required min(0)
+    total               BigDecimal      required min(0)
+    hashSunat           String          maxlength(512)
+    xmlSunat            String          maxlength(2000)
+    estadoSunat         EstadoSunat     required
+    emitidoEn           Instant         required
+    creadoPor           String      maxlength(50)
+    fechaCreacion       Instant
+    actualizadoPor      String      maxlength(50)
+    fechaActualizacion  Instant
+}
+
+// ============================================================
+//  ENUMERACIONES
+// ============================================================
+
+enum CargoEmpleado {
+    ADMINISTRADOR, CAJERO, MOZO, COCINERO, REPARTIDOR, LIMPIEZA
+}
+
+enum EstadoProducto {
+    DISPONIBLE, INACTIVO, SIN_STOCK, AGOTADO_HOY
+}
+
+enum EstadoMesa {
+    LIBRE, OCUPADA, RESERVADA, EN_LIMPIEZA
+}
+
+enum TipoDescuento {
+    PORCENTAJE, MONTO_FIJO
+}
+
+enum TipoPedido {
+    EN_LOCAL, PARA_LLEVAR, DELIVERY
+}
+
+enum EstadoPedido {
+    PENDIENTE, EN_PREPARACION, LISTO_PARA_ENTREGAR, ENTREGADO, CANCELADO
+}
+
+enum MetodoPago {
+    EFECTIVO, TARJETA_CREDITO, TARJETA_DEBITO, YAPE, PLIN, TRANSFERENCIA
+}
+
+enum TipoComprobante {
+    BOLETA, FACTURA, TICKET_NO_FISCAL
+}
+
+enum EstadoSunat {
+    PENDIENTE, ACEPTADO, RECHAZADO, BAJA
+}
+
+enum EstadoTurno {
+    ABIERTO, CERRADO
+}
+
+enum TipoMovimiento {
+    INGRESO, EGRESO
+}
+
+// ============================================================
+//  RELACIONES
+// ============================================================
+
+relationship OneToOne {
+    UsuarioSistema{empleado}    to Empleado{usuario}
+}
+
+relationship OneToMany {
+    Categoria{productos}        to Producto{categoria}
+    Producto{itemsCombo}        to ItemCombo{productoPadre}
+    Producto{variantes}         to VarianteProducto{producto}
+}
+
+relationship ManyToOne {
+    ItemCombo{productoHijo}     to Producto
+}
+
+relationship ManyToOne {
+    Mesa{ambiente}              to Ambiente
+}
+
+relationship OneToMany {
+    Pedido{detalles}            to DetallePedido{pedido}
+    Pedido{pagos}               to Pago{pedido}
+}
+
+relationship ManyToOne {
+    Pedido{cajero}              to UsuarioSistema
+    Pedido{mesa}                to Mesa
+    Pedido{cliente}             to Cliente
+    Pedido{turnoCaja}           to TurnoCaja
+    DetallePedido{producto}     to Producto
+    DetallePedido{variante}     to VarianteProducto
+}
+
+relationship OneToOne {
+    Pedido{direccionDelivery}   to DireccionDelivery
+    Comprobante{pedido}         to Pedido{comprobante}
+}
+
+relationship ManyToMany {
+    Pedido{promociones}         to Promocion{pedidos}
+}
+
+relationship OneToMany {
+    TurnoCaja{movimientos}      to MovimientoCaja{turnoCaja}
+}
+
+relationship ManyToOne {
+    TurnoCaja{cajero}           to UsuarioSistema
+    MovimientoCaja{cajero}      to UsuarioSistema
+}
+
+// ============================================================
+//  OPCIONES DE GENERACIÓN
+// ============================================================
+
+dto * with mapstruct
+service * with serviceImpl
+paginate Pedido, Comprobante, Cliente, MovimientoCaja with pagination
+paginate DetallePedido, Pago, Producto with infinite-scroll
+filter Pedido, Producto, Cliente, TurnoCaja, Comprobante, MovimientoCaja, Promocion

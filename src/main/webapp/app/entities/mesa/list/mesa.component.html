@@ -1,0 +1,159 @@
+<div>
+  <h2 id="page-heading" data-cy="MesaHeading">
+    <span jhiTranslate="ejemplo07App.mesa.home.title">Mesas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [animation]="isLoading ? 'spin' : undefined"></fa-icon>
+        <span jhiTranslate="ejemplo07App.mesa.home.refreshListLabel">Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-mesa"
+        [routerLink]="['/mesa/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span jhiTranslate="ejemplo07App.mesa.home.createLabel">Create a new Mesa</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (mesas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="ejemplo07App.mesa.home.notFound">No Mesas found</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numero">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.mesa.numero">Numero</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="capacidad">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.mesa.capacidad">Capacidad</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="estado">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.mesa.estado">Estado</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="qrCode">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.mesa.qrCode">Qr Code</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="creadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.mesa.creadoPor">Creado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.mesa.fechaCreacion">Fecha Creacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="actualizadoPor">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.mesa.actualizadoPor">Actualizado Por</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.mesa.fechaActualizacion">Fecha Actualizacion</span>
+
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="ambiente.id">
+              <div class="d-flex">
+                <span jhiTranslate="ejemplo07App.mesa.ambiente">Ambiente</span>
+                <fa-icon class="p-1" icon="sort"></fa-icon>
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (mesa of mesas(); track trackId(mesa)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/mesa', mesa.id, 'view']">{{ mesa.id }}</a>
+              </td>
+              <td>{{ mesa.numero }}</td>
+              <td>{{ mesa.capacidad }}</td>
+              <td [jhiTranslate]="'ejemplo07App.EstadoMesa.' + (mesa.estado ?? 'null')">
+                {{
+                  { null: '', LIBRE: 'LIBRE', OCUPADA: 'OCUPADA', RESERVADA: 'RESERVADA', EN_LIMPIEZA: 'EN_LIMPIEZA' }[
+                    mesa.estado ?? 'null'
+                  ]
+                }}
+              </td>
+              <td>{{ mesa.qrCode }}</td>
+              <td>{{ mesa.creadoPor }}</td>
+              <td>{{ mesa.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ mesa.actualizadoPor }}</td>
+              <td>{{ mesa.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>
+                @if (mesa.ambiente) {
+                  <div>
+                    <a [routerLink]="['/ambiente', mesa.ambiente.id, 'view']">{{ mesa.ambiente.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/mesa', mesa.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">View</span>
+                  </a>
+
+                  <a [routerLink]="['/mesa', mesa.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Edit</span>
+                  </a>
+
+                  <button type="submit" (click)="delete(mesa)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times"></fa-icon>
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

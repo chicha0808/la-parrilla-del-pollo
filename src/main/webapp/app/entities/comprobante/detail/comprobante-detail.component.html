@@ -1,0 +1,108 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (comprobante(); as comprobanteRef) {
+      <div>
+        <h2 data-cy="comprobanteDetailsHeading"><span jhiTranslate="ejemplo07App.comprobante.detail.title">Comprobante</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.serie">Serie</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.serie }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.correlativo">Correlativo</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.correlativo }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.tipo">Tipo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'ejemplo07App.TipoComprobante.' + (comprobanteRef.tipo ?? 'null')">{{
+              { null: '', BOLETA: 'BOLETA', FACTURA: 'FACTURA', TICKET_NO_FISCAL: 'TICKET_NO_FISCAL' }[comprobanteRef.tipo ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.rucEmisor">Ruc Emisor</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.rucEmisor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.razonSocialEmisor">Razon Social Emisor</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.razonSocialEmisor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.subtotal">Subtotal</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.subtotal }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.igv">Igv</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.igv }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.total">Total</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.total }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.hashSunat">Hash Sunat</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.hashSunat }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.xmlSunat">Xml Sunat</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.xmlSunat }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.estadoSunat">Estado Sunat</span></dt>
+          <dd>
+            <span [jhiTranslate]="'ejemplo07App.EstadoSunat.' + (comprobanteRef.estadoSunat ?? 'null')">{{
+              { null: '', PENDIENTE: 'PENDIENTE', ACEPTADO: 'ACEPTADO', RECHAZADO: 'RECHAZADO', BAJA: 'BAJA' }[
+                comprobanteRef.estadoSunat ?? 'null'
+              ]
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.emitidoEn">Emitido En</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.emitidoEn | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.creadoPor">Creado Por</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.creadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.actualizadoPor">Actualizado Por</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.actualizadoPor }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ comprobanteRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="ejemplo07App.comprobante.pedido">Pedido</span></dt>
+          <dd>
+            @if (comprobante()!.pedido) {
+              <div>
+                <a [routerLink]="['/pedido', comprobante()!.pedido?.id, 'view']">{{ comprobanteRef.pedido?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span jhiTranslate="entity.action.back">Back</span>
+        </button>
+
+        <button type="button" [routerLink]="['/comprobante', comprobanteRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span jhiTranslate="entity.action.edit">Edit</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>
